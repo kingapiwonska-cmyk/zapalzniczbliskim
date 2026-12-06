@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zapalzniczbliskim.pl/sitemap.xml
