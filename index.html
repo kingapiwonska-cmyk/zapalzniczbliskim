@@ -1376,7 +1376,7 @@ g_service:"Usługa",f_pkg:"Pakiet",f_candle:"Znicze (jeden lub kilka)",c_regular
 f_date:"Data wykonania",f_occ:"Okazja",o_none:"Bez okazji",o_anniv:"Rocznica śmierci",o_bday:"Urodziny",o_name:"Imieniny",o_east:"Wielkanoc",o_xmas:"Wigilia i Boże Narodzenie",o_all:"Wszystkich Świętych",o_mom:"Dzień Matki",o_dad:"Dzień Ojca",o_gma:"Dzień Babci",o_gpa:"Dzień Dziadka",o_kid:"Dzień Dziecka",o_other:"Inna",
 f_currency:"Waluta płatności",cur_pln:"PLN, złoty",cur_eur:"EUR, euro",cur_gbp:"GBP, funt brytyjski",cur_usd:"USD, dolar amerykański",f_card:"Liścik przy zniczu (opcjonalnie)",f_card_h:"Wpisz, od kogo jest znicz, albo krótki tekst liściku (do 200 znaków). Zostaw puste, jeśli liścik nie jest potrzebny.",f_notes:"Uwagi",f_terms1:"Zapoznałem/am się z ",f_terms_l:"regulaminem",f_terms2:" i ",f_priv_l:"polityką prywatności",f_terms3:" i akceptuję regulamin.",f_14d:"Żądam wykonania usługi przed upływem 14 dni od zawarcia umowy. Wiem, że po pełnym wykonaniu usługi utracę prawo odstąpienia od umowy, a jeśli odstąpię wcześniej, zapłacę za część usługi już wykonaną.",send:"Wyślij zamówienie",
 legal_t:"Regulamin",legal_p:"Polityka prywatności",soc_h:"Znajdź nas w mediach społecznościowych:",
-m_missing:"Uzupełnij zaznaczone pola.",m_preview:"Podgląd na komputerze: formularz działa dopiero po publikacji strony i nie wysłał danych.",m_ok:"Dziękujemy. Zamówienie zostało wysłane.",m_fail:"Nie udało się wysłać zamówienia. Spróbuj ponownie za kilka minut albo wyślij zamówienie e-mailem na kontakt@zapalzniczbliskim.pl."
+m_missing:"Uzupełnij zaznaczone pola.",m_preview:"Podgląd na komputerze: formularz działa dopiero po publikacji strony i nie wysłał danych.",m_ok:"Dziękujemy. Zamówienie zostało wysłane.",m_fail:"Nie udało się wysłać zamówienia przez formularz. Kliknij przycisk poniżej: otworzy się Twoja poczta z gotową treścią zamówienia, wystarczy ją wysłać. Możesz też spróbować ponownie za kilka minut.",m_mail_btn:"Wyślij zamówienie e-mailem",m_mail_subj:"Zamówienie: zapal znicz bliskim"
 },
 en:{
 nav_packages:"Packages",nav_cemeteries:"Cemeteries",nav_order:"Order",
@@ -1405,7 +1405,7 @@ g_service:"Service",f_pkg:"Package",f_candle:"Candles (one or several)",c_regula
 f_date:"Date of service",f_occ:"Occasion",o_none:"No occasion",o_anniv:"Death anniversary",o_bday:"Birthday",o_name:"Name day",o_east:"Easter",o_xmas:"Christmas Eve and Christmas",o_all:"All Saints' Day",o_mom:"Mother's Day",o_dad:"Father's Day",o_gma:"Grandmother's Day",o_gpa:"Grandfather's Day",o_kid:"Children's Day",o_other:"Other",
 f_currency:"Payment currency",cur_pln:"PLN, Polish zloty",cur_eur:"EUR, euro",cur_gbp:"GBP, British pound",cur_usd:"USD, US dollar",f_card:"Note with the candle (optional)",f_card_h:"Write who the candle is from, or a short text for the note (up to 200 characters). Leave empty if you do not need a note.",f_notes:"Notes",f_terms1:"I have read the ",f_terms_l:"terms of service",f_terms2:" and the ",f_priv_l:"privacy policy",f_terms3:", and I accept the terms (Polish version is binding).",f_14d:"I request that the service be performed before the 14-day withdrawal period ends. I understand that I will lose my right of withdrawal once the service has been fully performed, and that if I withdraw earlier, I will pay for the part of the service already performed.",send:"Send order",
 legal_t:"Terms of service",legal_p:"Privacy policy",soc_h:"Find us on social media:",
-m_missing:"Please complete the highlighted fields.",m_preview:"Local preview: the form only works after the site is published and has not sent any data.",m_ok:"Thank you. Your order has been sent.",m_fail:"We couldn't send your order. Please try again in a few minutes or send your order by e-mail to kontakt@zapalzniczbliskim.pl."
+m_missing:"Please complete the highlighted fields.",m_preview:"Local preview: the form only works after the site is published and has not sent any data.",m_ok:"Thank you. Your order has been sent.",m_fail:"We couldn't send your order through the form. Click the button below: your e-mail app will open with the order already filled in, just send it. You can also try again in a few minutes.",m_mail_btn:"Send the order by e-mail",m_mail_subj:"Order: zapal znicz bliskim"
 }};
 
 let lang = "pl";
@@ -1936,6 +1936,23 @@ document.getElementById("data").min = d.getFullYear() + "-" + pad(d.getMonth() +
 // submit
 var form = document.getElementById("order"), msg = document.getElementById("msg");
 function show(kind, text){ msg.className = "full msg show " + kind; msg.textContent = text; }
+// zapas: gdy formularz nie wysle, klient wysyla zamowienie ze swojej poczty (mailto z gotowa trescia)
+function mailHref(){
+  var lines = [], fd = new FormData(form);
+  fd.forEach(function(v, k){
+    if (k.charAt(0) === "_" || ["zamowienie", "form-name", "bot-field", "jezyk"].indexOf(k) !== -1 || !String(v).trim()) return;
+    var names = {znicz: "Znicz", znicze_razem: "Znicze razem", zgoda: "Regulamin", zadanie_14_dni: "Wykonanie przed 14 dniami", dodatki: "Dodatki"};
+    var el = form.querySelector('[name="' + k + '"]'), lab = el && el.id ? form.querySelector('label[for="' + el.id + '"]') : null;
+    lines.push((names[k] || (lab ? lab.textContent.trim() : k)) + ": " + v);
+  });
+  return "mailto:kontakt@zapalzniczbliskim.pl?subject=" + encodeURIComponent(T[lang].m_mail_subj) + "&body=" + encodeURIComponent(lines.join(String.fromCharCode(10)));
+}
+function failMail(){
+  show("err", T[lang].m_fail);
+  var a = document.createElement("a"); a.href = mailHref(); a.className = "btn"; a.textContent = T[lang].m_mail_btn;
+  a.style.display = "inline-block"; a.style.marginTop = "12px"; a.style.textDecoration = "none";
+  msg.appendChild(document.createElement("br")); msg.appendChild(a);
+}
 form.addEventListener("submit", function(e){
   e.preventDefault();
   var bad = [];
@@ -1955,7 +1972,7 @@ form.addEventListener("submit", function(e){
   fetch("https://formsubmit.co/ajax/kontakt@zapalzniczbliskim.pl", {method:"POST", headers:{"Accept":"application/json"}, body: new FormData(form)})
     .then(function(r){ return r.json().then(function(j){ if (!r.ok || String(j.success) !== "true") throw new Error(r.status); }); })
     .then(function(){ show("ok", T[lang].m_ok); form.reset(); cemWrap.classList.add("hidden"); cemOther.required = false; })
-    .catch(function(){ show("err", T[lang].m_fail); });
+    .catch(failMail);
 });
 
 // kalendarz swiat i imienin z zyczeniami
