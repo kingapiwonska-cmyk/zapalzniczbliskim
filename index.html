@@ -1124,11 +1124,11 @@ Zapalimy dokładnie ten, który wybierzesz.</p>
       <p class="hidden"><label>Nie wypełniaj tego pola: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
       <fieldset class="full" style="display:contents">
         <legend class="full" data-i18n="g_you">O Tobie</legend>
-        <div><label for="imie" data-i18n="f_name">Twoje imię</label><input id="imie" name="imie" required autocomplete="given-name"></div>
-        <div><label for="kraj" data-i18n="f_country">Kraj, w którym mieszkasz</label><input id="kraj" name="kraj" required autocomplete="country-name"></div>
+        <div><label for="imie" data-i18n="f_name">Twoje imię</label><input id="imie" name="imie" autocomplete="given-name"></div>
+        <div><label for="kraj" data-i18n="f_country">Kraj, w którym mieszkasz</label><input id="kraj" name="kraj" autocomplete="country-name"></div>
         <div><label for="email" data-i18n="f_email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
         <div><label for="kanal" data-i18n="f_channel">Gdzie wysłać zdjęcie?</label>
-          <select id="kanal" name="kanal" required>
+          <select id="kanal" name="kanal">
             <option value="e-mail" data-i18n="ch_email">E-mail</option>
             <option value="WhatsApp" data-i18n="ch_wa">WhatsApp</option>
             <option value="inny komunikator" data-i18n="ch_other">Inny komunikator</option>
@@ -1137,7 +1137,7 @@ Zapalimy dokładnie ten, który wybierzesz.</p>
 
         <legend class="full" data-i18n="g_grave">Grób</legend>
         <div class="full"><label for="cmentarz" data-i18n="f_cem">Cmentarz</label>
-          <select id="cmentarz" name="cmentarz" required>
+          <select id="cmentarz" name="cmentarz">
             <option value="" data-i18n="choose_one">Wybierz</option>
             <option value="Cmentarz komunalny na Firleju, ul. Ofiar Firleja 45">Cmentarz komunalny na Firleju, ul. Ofiar Firleja 45</option>
             <option value="Cmentarz rzymskokatolicki, ul. Limanowskiego 72 (Borki)">Cmentarz rzymskokatolicki, ul. Limanowskiego 72 (Borki)</option>
@@ -1155,13 +1155,13 @@ Zapalimy dokładnie ten, który wybierzesz.</p>
           </select></div>
         <div class="full hidden" id="cem-other-wrap"><label for="cem-other" data-i18n="f_cem_other">Nazwa cmentarza</label><input id="cem-other" name="cmentarz_inny"></div>
         <div class="full three">
-          <div><label for="kwatera" data-i18n="f_plot">Kwatera</label><input id="kwatera" name="kwatera" required></div>
-          <div><label for="rzad" data-i18n="f_row">Rząd</label><input id="rzad" name="rzad" required></div>
-          <div><label for="numer" data-i18n="f_no">Numer grobu</label><input id="numer" name="numer" required></div>
+          <div><label for="kwatera" data-i18n="f_plot">Kwatera</label><input id="kwatera" name="kwatera"></div>
+          <div><label for="rzad" data-i18n="f_row">Rząd</label><input id="rzad" name="rzad"></div>
+          <div><label for="numer" data-i18n="f_no">Numer grobu</label><input id="numer" name="numer"></div>
         </div>
-        <div class="full"><label for="zmarly" data-i18n="f_dec">Imię i nazwisko osoby pochowanej</label><input id="zmarly" name="osoba_pochowana" required></div>
+        <div class="full"><label for="zmarly" data-i18n="f_dec">Imię i nazwisko osoby pochowanej</label><input id="zmarly" name="osoba_pochowana"></div>
         <div class="full"><label for="kamien" data-i18n="f_stone">Z czego jest nagrobek?</label><span class="hint" id="kamien-h" data-i18n="f_stone_h">To ważne, bo od rodzaju kamienia zależy sposób mycia.</span>
-          <select id="kamien" name="nagrobek" required aria-describedby="kamien-h">
+          <select id="kamien" name="nagrobek" aria-describedby="kamien-h">
             <option value="" data-i18n="choose_one">Wybierz</option>
             <option value="granit" data-i18n="st_granite">Granit</option>
             <option value="marmur" data-i18n="st_marble">Marmur</option>
@@ -1173,7 +1173,7 @@ Zapalimy dokładnie ten, który wybierzesz.</p>
 
         <legend class="full" data-i18n="g_service">Usługa</legend>
         <div><label for="pakiet" data-i18n="f_pkg">Pakiet</label>
-          <select id="pakiet" name="pakiet" required>
+          <select id="pakiet" name="pakiet">
             <option value="" data-i18n="choose_one">Wybierz</option>
             <option value="Zapal Znicz" data-i18n="pk1_t">Zapal Znicz</option>
             <option value="Zapal Znicz i posprzątaj" data-i18n="pk2_t">Zapal Znicz i posprzątaj</option>
@@ -1280,7 +1280,7 @@ Zapalimy dokładnie ten, który wybierzesz.</p>
             <label><input type="checkbox" name="dodatki" value="Wkład LED zamiast parafinowego"><span data-i18n="add4_t">Wkład LED zamiast parafinowego</span></label>
             <label><input type="checkbox" name="dodatki" value="Wkład LED Cortina z płomieniem, 15 cm"><span data-i18n="add5_t">Wkład LED Cortina z płomieniem, 15 cm</span></label>
           </div></div>
-        <div><label for="data" data-i18n="f_date">Data wykonania</label><input id="data" name="data" type="date" required></div>
+        <div><label for="data" data-i18n="f_date">Data wykonania</label><input id="data" name="data" type="date"></div>
         <div><label for="okazja" data-i18n="f_occ">Okazja</label>
           <select id="okazja" name="okazja">
             <option value="" data-i18n="o_none">Bez okazji</option>
@@ -1298,7 +1298,7 @@ Zapalimy dokładnie ten, który wybierzesz.</p>
             <option value="inna okazja" data-i18n="o_other">Inna</option>
           </select></div>
         <div class="full"><label for="waluta" data-i18n="f_currency">Waluta płatności</label>
-          <select id="waluta" name="waluta" required>
+          <select id="waluta" name="waluta">
             <option value="" data-i18n="choose_one">Wybierz</option>
             <option value="PLN (złoty)" data-i18n="cur_pln">PLN, złoty</option>
             <option value="EUR (euro)" data-i18n="cur_eur">EUR, euro</option>
@@ -1308,7 +1308,7 @@ Zapalimy dokładnie ten, który wybierzesz.</p>
         <div class="full"><label for="liscik" data-i18n="f_card">Liścik przy zniczu (opcjonalnie)</label><span class="hint" id="liscik-h" data-i18n="f_card_h">Wpisz, od kogo jest znicz, albo krótki tekst liściku (do 200 znaków). Zostaw puste, jeśli liścik nie jest potrzebny.</span><textarea id="liscik" name="liscik" maxlength="200" rows="3" aria-describedby="liscik-h"></textarea></div>
         <div class="full"><label for="uwagi" data-i18n="f_notes">Uwagi</label><textarea id="uwagi" name="uwagi"></textarea></div>
 
-        <div class="full checks"><label><input type="checkbox" id="zgoda" name="zgoda" value="Tak: zapoznał(a) się z regulaminem i polityką prywatności i je akceptuje" required><span><span data-i18n="f_terms1">Zapoznałem/am się z </span><a href="/regulamin/" target="_blank" rel="noopener" data-i18n="f_terms_l">regulaminem</a><span data-i18n="f_terms2"> i </span><a href="/polityka-prywatnosci/" target="_blank" rel="noopener" data-i18n="f_priv_l">polityką prywatności</a><span data-i18n="f_terms3"> i akceptuję regulamin.</span></span></label><label><input type="checkbox" id="zadanie14" name="zadanie_14_dni" value="Tak: żąda wykonania usługi przed upływem 14 dni; wie o utracie prawa odstąpienia po pełnym wykonaniu" required><span data-i18n="f_14d">Żądam wykonania usługi przed upływem 14 dni od zawarcia umowy. Wiem, że po pełnym wykonaniu usługi utracę prawo odstąpienia od umowy, a jeśli odstąpię wcześniej, zapłacę za część usługi już wykonaną.</span></label></div>
+        <div class="full checks"><label><input type="checkbox" id="zgoda" name="zgoda" value="Tak: zapoznał(a) się z regulaminem i polityką prywatności i je akceptuje"><span><span data-i18n="f_terms1">Zapoznałem/am się z </span><a href="/regulamin/" target="_blank" rel="noopener" data-i18n="f_terms_l">regulaminem</a><span data-i18n="f_terms2"> i </span><a href="/polityka-prywatnosci/" target="_blank" rel="noopener" data-i18n="f_priv_l">polityką prywatności</a><span data-i18n="f_terms3"> i akceptuję regulamin.</span></span></label><label><input type="checkbox" id="zadanie14" name="zadanie_14_dni" value="Tak: żąda wykonania usługi przed upływem 14 dni; wie o utracie prawa odstąpienia po pełnym wykonaniu"><span data-i18n="f_14d">Żądam wykonania usługi przed upływem 14 dni od zawarcia umowy. Wiem, że po pełnym wykonaniu usługi utracę prawo odstąpienia od umowy, a jeśli odstąpię wcześniej, zapłacę za część usługi już wykonaną.</span></label></div>
 
         <div class="full"><button class="btn" type="submit" data-i18n="send">Wyślij zamówienie</button></div>
         <div class="full msg" id="msg" role="status" aria-live="polite"></div>
@@ -1376,7 +1376,7 @@ g_service:"Usługa",f_pkg:"Pakiet",f_candle:"Znicze (jeden lub kilka)",c_regular
 f_date:"Data wykonania",f_occ:"Okazja",o_none:"Bez okazji",o_anniv:"Rocznica śmierci",o_bday:"Urodziny",o_name:"Imieniny",o_east:"Wielkanoc",o_xmas:"Wigilia i Boże Narodzenie",o_all:"Wszystkich Świętych",o_mom:"Dzień Matki",o_dad:"Dzień Ojca",o_gma:"Dzień Babci",o_gpa:"Dzień Dziadka",o_kid:"Dzień Dziecka",o_other:"Inna",
 f_currency:"Waluta płatności",cur_pln:"PLN, złoty",cur_eur:"EUR, euro",cur_gbp:"GBP, funt brytyjski",cur_usd:"USD, dolar amerykański",f_card:"Liścik przy zniczu (opcjonalnie)",f_card_h:"Wpisz, od kogo jest znicz, albo krótki tekst liściku (do 200 znaków). Zostaw puste, jeśli liścik nie jest potrzebny.",f_notes:"Uwagi",f_terms1:"Zapoznałem/am się z ",f_terms_l:"regulaminem",f_terms2:" i ",f_priv_l:"polityką prywatności",f_terms3:" i akceptuję regulamin.",f_14d:"Żądam wykonania usługi przed upływem 14 dni od zawarcia umowy. Wiem, że po pełnym wykonaniu usługi utracę prawo odstąpienia od umowy, a jeśli odstąpię wcześniej, zapłacę za część usługi już wykonaną.",send:"Wyślij zamówienie",
 legal_t:"Regulamin",legal_p:"Polityka prywatności",soc_h:"Znajdź nas w mediach społecznościowych:",
-m_missing:"Uzupełnij zaznaczone pola.",m_preview:"Podgląd na komputerze: formularz działa dopiero po publikacji strony i nie wysłał danych.",m_ok:"Dziękujemy. Zamówienie zostało wysłane.",m_fail:"Nie udało się wysłać zamówienia przez formularz. Kliknij przycisk poniżej: otworzy się Twoja poczta z gotową treścią zamówienia, wystarczy ją wysłać. Możesz też spróbować ponownie za kilka minut.",m_mail_btn:"Wyślij zamówienie e-mailem",m_mail_subj:"Zamówienie: zapal znicz bliskim"
+m_missing:"Podaj poprawny adres e-mail. To jedyne wymagane pole, resztę możemy ustalić mailowo.",m_preview:"Podgląd na komputerze: formularz działa dopiero po publikacji strony i nie wysłał danych.",m_ok:"Dziękujemy. Zamówienie zostało wysłane.",m_fail:"Nie udało się wysłać zamówienia przez formularz. Kliknij przycisk poniżej: otworzy się Twoja poczta z gotową treścią zamówienia, wystarczy ją wysłać. Możesz też spróbować ponownie za kilka minut.",m_mail_btn:"Wyślij zamówienie e-mailem",m_mail_subj:"Zamówienie: zapal znicz bliskim"
 },
 en:{
 nav_packages:"Packages",nav_cemeteries:"Cemeteries",nav_order:"Order",
@@ -1405,7 +1405,7 @@ g_service:"Service",f_pkg:"Package",f_candle:"Candles (one or several)",c_regula
 f_date:"Date of service",f_occ:"Occasion",o_none:"No occasion",o_anniv:"Death anniversary",o_bday:"Birthday",o_name:"Name day",o_east:"Easter",o_xmas:"Christmas Eve and Christmas",o_all:"All Saints' Day",o_mom:"Mother's Day",o_dad:"Father's Day",o_gma:"Grandmother's Day",o_gpa:"Grandfather's Day",o_kid:"Children's Day",o_other:"Other",
 f_currency:"Payment currency",cur_pln:"PLN, Polish zloty",cur_eur:"EUR, euro",cur_gbp:"GBP, British pound",cur_usd:"USD, US dollar",f_card:"Note with the candle (optional)",f_card_h:"Write who the candle is from, or a short text for the note (up to 200 characters). Leave empty if you do not need a note.",f_notes:"Notes",f_terms1:"I have read the ",f_terms_l:"terms of service",f_terms2:" and the ",f_priv_l:"privacy policy",f_terms3:", and I accept the terms (Polish version is binding).",f_14d:"I request that the service be performed before the 14-day withdrawal period ends. I understand that I will lose my right of withdrawal once the service has been fully performed, and that if I withdraw earlier, I will pay for the part of the service already performed.",send:"Send order",
 legal_t:"Terms of service",legal_p:"Privacy policy",soc_h:"Find us on social media:",
-m_missing:"Please complete the highlighted fields.",m_preview:"Local preview: the form only works after the site is published and has not sent any data.",m_ok:"Thank you. Your order has been sent.",m_fail:"We couldn't send your order through the form. Click the button below: your e-mail app will open with the order already filled in, just send it. You can also try again in a few minutes.",m_mail_btn:"Send the order by e-mail",m_mail_subj:"Order: zapal znicz bliskim"
+m_missing:"Please enter a valid e-mail address. It is the only required field, we can arrange the rest by e-mail.",m_preview:"Local preview: the form only works after the site is published and has not sent any data.",m_ok:"Thank you. Your order has been sent.",m_fail:"We couldn't send your order through the form. Click the button below: your e-mail app will open with the order already filled in, just send it. You can also try again in a few minutes.",m_mail_btn:"Send the order by e-mail",m_mail_subj:"Order: zapal znicz bliskim"
 }};
 
 let lang = "pl";
@@ -1836,7 +1836,7 @@ try { var saved = localStorage.getItem("zzb-lang"); if (saved === "en" || saved 
     }
   }
   if (wal) wal.addEventListener("change", function(){ var i = CURV.indexOf(wal.value); if (i >= 0) { cur = i; try { localStorage.setItem("zzb-cur", String(i)); } catch(e) {} refresh(); } });
-  function needCandle(){ if (sel && pak) sel.required = (pak.value === "Zapal Znicz" || pak.value === "Zapal Znicz i posprzątaj") && basket.length === 0; }
+  function needCandle(){ if (sel) sel.required = false; } // tylko e-mail jest wymagany
   if (pak) pak.addEventListener("change", needCandle);
   needCandle();
   var f = document.querySelector("form");
@@ -1926,7 +1926,6 @@ var cem = document.getElementById("cmentarz"), cemWrap = document.getElementById
 cem.addEventListener("change", function(){
   var other = cem.value === "Inny cmentarz";
   cemWrap.classList.toggle("hidden", !other);
-  cemOther.required = other;
 });
 
 // date: not in the past
@@ -1963,8 +1962,7 @@ form.addEventListener("submit", function(e){
     el.style.borderColor = invalid ? "#B3261E" : "";
     if (invalid) bad.push(el);
   });
-  var ch = document.getElementById("kanal").value, contact = document.getElementById("kontakt");
-  if (ch !== "e-mail" && !contact.value.trim()) { contact.style.borderColor = "#B3261E"; bad.push(contact); }
+  // ZASADA: wymagany jest tylko e-mail. Reszta pol jest opcjonalna, braki uzupelniamy z klientem mailowo.
   if (bad.length) { show("err", T[lang].m_missing); bad[0].focus(); return; }
   document.getElementById("jezyk").value = lang;
   var local = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].indexOf(location.hostname) !== -1;
