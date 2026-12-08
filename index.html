@@ -1119,9 +1119,9 @@ Zapalimy dokładnie ten, który wybierzesz.</p>
   <div class="about-band"><canvas class="embers" aria-hidden="true"></canvas><div class="wrap"><h2 id="zam-h" data-i18n="form_h">Zamówienie</h2></div></div>
   <div class="wrap">
     <form id="order" name="zamowienie" method="POST" novalidate>
-      <input type="hidden" name="_subject" value="Nowe zamówienie: zapal znicz bliskim"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="access_key" value="dd716524-6dd0-4912-85ee-03208d219285"><input type="hidden" name="subject" value="Nowe zamówienie: zapal znicz bliskim"><input type="hidden" name="from_name" value="Formularz zapalzniczbliskim.pl">
       <input type="hidden" name="jezyk" id="jezyk" value="pl">
-      <p class="hidden"><label>Nie wypełniaj tego pola: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+      <p class="hidden"><label>Nie wypełniaj tego pola: <input name="botcheck" tabindex="-1" autocomplete="off"></label></p>
       <fieldset class="full" style="display:contents">
         <legend class="full" data-i18n="g_you">O Tobie</legend>
         <div><label for="imie" data-i18n="f_name">Twoje imię</label><input id="imie" name="imie" autocomplete="given-name"></div>
@@ -1939,7 +1939,7 @@ function show(kind, text){ msg.className = "full msg show " + kind; msg.textCont
 function mailHref(){
   var lines = [], fd = new FormData(form);
   fd.forEach(function(v, k){
-    if (k.charAt(0) === "_" || ["zamowienie", "form-name", "bot-field", "jezyk"].indexOf(k) !== -1 || !String(v).trim()) return;
+    if (k.charAt(0) === "_" || ["zamowienie", "form-name", "bot-field", "jezyk", "access_key", "subject", "from_name", "botcheck"].indexOf(k) !== -1 || !String(v).trim()) return;
     var names = {znicz: "Znicz", znicze_razem: "Znicze razem", zgoda: "Regulamin", zadanie_14_dni: "Wykonanie przed 14 dniami", dodatki: "Dodatki"};
     var el = form.querySelector('[name="' + k + '"]'), lab = el && el.id ? form.querySelector('label[for="' + el.id + '"]') : null;
     lines.push((names[k] || (lab ? lab.textContent.trim() : k)) + ": " + v);
@@ -1967,7 +1967,7 @@ form.addEventListener("submit", function(e){
   document.getElementById("jezyk").value = lang;
   var local = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].indexOf(location.hostname) !== -1;
   if (local) { show("ok", T[lang].m_preview); return; }
-  fetch("https://formsubmit.co/ajax/kontakt@zapalzniczbliskim.pl", {method:"POST", headers:{"Accept":"application/json"}, body: new FormData(form)})
+  fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Accept":"application/json"}, body: new FormData(form)})
     .then(function(r){ return r.json().then(function(j){ if (!r.ok || String(j.success) !== "true") throw new Error(r.status); }); })
     .then(function(){ show("ok", T[lang].m_ok); form.reset(); cemWrap.classList.add("hidden"); cemOther.required = false; })
     .catch(failMail);
