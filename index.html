@@ -535,17 +535,17 @@ legend[data-i18n="g_service"]::before{background-image:url("data:image/svg+xml,%
 @keyframes ico-sweep{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
 @keyframes ico-spin{to{transform:rotate(360deg)}}
 @keyframes ico-sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-.pk-foot .btn-line{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(135deg,#F7CF63,var(--gold) 55%,#B98A2C);color:var(--graphite);border:2px solid #967938;border-radius:999px;padding:16px 62px 16px 32px;font-size:19px;font-weight:700;letter-spacing:.2px;cursor:pointer;box-shadow:0 6px 18px rgba(201,162,75,.5);animation:pk-ring 2.4s ease-out infinite,pk-pop 4.6s ease-in-out infinite}
-.pk-foot .btn-line::before{content:"";position:absolute;top:0;left:-60%;width:38%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:skewX(-20deg);animation:pk-shine 3.4s ease-in-out infinite;pointer-events:none}
-.pk-foot .btn-line::after{content:"";position:absolute;right:30px;top:50%;width:.52em;height:.52em;margin-top:-.26em;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg);animation:pk-arrow 1.1s ease-in-out infinite}
-.pk-foot .btn-line:hover{background:linear-gradient(135deg,#FFE08A,#F2C14E 55%,#C9A24B);color:var(--graphite);transform:scale(1.07);box-shadow:0 14px 32px rgba(201,162,75,.65)}
+.pk-foot .btn-line,.ad-pick{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(135deg,#F7CF63,var(--gold) 55%,#B98A2C);color:var(--graphite);border:2px solid #967938;border-radius:999px;padding:16px 62px 16px 32px;font-size:19px;font-weight:700;letter-spacing:.2px;cursor:pointer;box-shadow:0 6px 18px rgba(201,162,75,.5);animation:pk-ring 2.4s ease-out infinite,pk-pop 4.6s ease-in-out infinite}
+.pk-foot .btn-line::before,.ad-pick::before{content:"";position:absolute;top:0;left:-60%;width:38%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:skewX(-20deg);animation:pk-shine 3.4s ease-in-out infinite;pointer-events:none}
+.pk-foot .btn-line::after,.ad-pick::after{content:"";position:absolute;right:30px;top:50%;width:.52em;height:.52em;margin-top:-.26em;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg);animation:pk-arrow 1.1s ease-in-out infinite}
+.pk-foot .btn-line:hover,.ad-pick:hover{background:linear-gradient(135deg,#FFE08A,#F2C14E 55%,#C9A24B);color:var(--graphite);transform:scale(1.07);box-shadow:0 14px 32px rgba(201,162,75,.65)}
 @keyframes pk-ring{0%{box-shadow:0 6px 18px rgba(201,162,75,.5),0 0 0 0 rgba(242,183,5,.7)}75%,100%{box-shadow:0 6px 18px rgba(201,162,75,.5),0 0 0 18px rgba(242,183,5,0)}}
 @keyframes pk-pop{0%,76%,100%{transform:scale(1)}82%{transform:scale(1.08) rotate(-1.2deg)}88%{transform:scale(.98) rotate(1deg)}94%{transform:scale(1.03)}}
 @keyframes pk-shine{0%,55%{left:-60%}100%{left:130%}}
 @keyframes pk-arrow{0%,100%{transform:translateX(0) rotate(45deg)}50%{transform:translateX(8px) rotate(45deg)}}
 @media (max-width:820px){.pk .pk-head{margin-bottom:22px}.pk .pk-head .ico{width:100px;height:100px}.pk .pk-head h3{font-size:clamp(26px,7vw,36px)}}
-@media (max-width:560px){.pk-foot .btn-line{width:100%;text-align:left}}
-@media (prefers-reduced-motion:reduce){.ico-a,.ico-a *,.pk-foot .btn-line,.pk-foot .btn-line::before,.pk-foot .btn-line::after{animation:none!important}}
+@media (max-width:560px){.pk-foot .btn-line,.ad-pick{width:100%;text-align:left}}
+@media (prefers-reduced-motion:reduce){.ico-a,.ico-a *,.pk-foot .btn-line,.pk-foot .btn-line::before,.pk-foot .btn-line::after,.ad-pick,.ad-pick::before,.ad-pick::after{animation:none!important}}
 
 /* oferta świąteczna: Mikołaj z saniami renifera i jarzębiny */
 .xm-deco{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -856,6 +856,12 @@ h1,h2,h3,h4{text-wrap:balance}
 .adv-help span{display:block;white-space:pre-line}
 .adv-help span::first-line{font-family:var(--serif);font-size:1.15em}
 .adv-help a{display:block;margin-top:8px;font-size:1.05em}
+
+/* Dodaj do zamowienia: ten sam efekt co "Wybierz ten pakiet"; po wybraniu ciemny, spokojny, z ptaszkiem */
+.ad-pick{display:block;margin-top:14px}
+.ad-pick.on,.ad-pick.on:hover{background:var(--dark-bg);color:var(--light);border-color:var(--gold-deep);box-shadow:none;transform:none;animation:none}
+.ad-pick.on::before{display:none}
+.ad-pick.on::after{animation:none;width:.5em;height:.8em;border-width:0 3px 3px 0;margin-top:-.5em;transform:rotate(45deg)}
 </style>
 <script>if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("js-anim")</script>
 </head>
