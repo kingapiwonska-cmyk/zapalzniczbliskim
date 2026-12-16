@@ -6,6 +6,9 @@
 <title>Znicze na grób w Radomiu i Warszawie – zapalimy znicz i posprzątamy grób | zapal znicz bliskim</title>
 <meta name="description" content="Mieszkasz za granicą? Zapalimy znicz i posprzątamy grób Twoich bliskich w Radomiu, Jedlińsku, Wsoli i w Warszawie. Zdjęcie w dniu usługi, płatność w złotych, euro, funtach lub dolarach.">
 <meta name="robots" content="index,follow">
+<link rel="alternate" hreflang="pl" href="https://zapalzniczbliskim.pl/">
+<link rel="alternate" hreflang="en" href="https://zapalzniczbliskim.pl/en/">
+<link rel="alternate" hreflang="x-default" href="https://zapalzniczbliskim.pl/">
 <link rel="canonical" href="https://zapalzniczbliskim.pl/">
 <meta property="og:url" content="https://zapalzniczbliskim.pl/">
 <meta property="og:site_name" content="zapal znicz bliskim">
@@ -1692,8 +1695,14 @@ function setLang(l){
   if (window.zcRefresh) window.zcRefresh();
   if (window.calRefresh) window.calRefresh();
 }
-document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.dataset.lang); }); });
-try { var saved = localStorage.getItem("zzb-lang"); if (saved === "en" || saved === "pl") setLang(saved); } catch(e) {}
+var PAGE_LANG = document.documentElement.getAttribute("data-page-lang") === "en" ? "en" : "pl";
+document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){
+  var l = b.dataset.lang;
+  try { localStorage.setItem("zzb-lang", l); } catch(e) {}
+  if (l !== PAGE_LANG) { location.href = (l === "en" ? "/en/" : "/") + location.hash; } else { setLang(l); }
+}); });
+if (PAGE_LANG === "en") { setLang("en"); }
+else { try { if (localStorage.getItem("zzb-lang") === "en") { location.replace("/en/" + location.hash); } } catch(e) {} }
 
 // ruch: pasek postępu, kurczący się pasek górny, paralaks, aktywna zakładka, odsłanianie
 (function(){
